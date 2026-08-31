@@ -1,0 +1,592 @@
+/* ============================================
+   林晓 · 前端开发工程师 — 个人名片
+   视觉：现代卡片式 / 蓝白配色 / 圆角 / 阴影层次
+   ============================================ */
+
+/* ---------- 基础与变量 ---------- */
+:root {
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --bg: #f4f7fb;
+  --card-bg: #ffffff;
+  --line: #e2e8f0;
+  --radius: 16px;
+  --shadow-sm: 0 2px 8px rgba(37, 99, 235, 0.08);
+  --shadow-md: 0 8px 24px rgba(37, 99, 235, 0.12);
+  --shadow-lg: 0 16px 40px rgba(37, 99, 235, 0.16);
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 顶部导航栏 ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-600);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 15px;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue-500);
+  transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--blue-600);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ---------- 英雄区 ---------- */
+.hero {
+  padding: 72px 0 56px;
+  background: linear-gradient(180deg, var(--blue-50) 0%, var(--bg) 100%);
+  text-align: center;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-wrap {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--blue-500), #60a5fa);
+  box-shadow: var(--shadow-lg);
+}
+
+.avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  background: var(--blue-100);
+}
+
+.hero-name {
+  margin-top: 22px;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-tagline {
+  margin: 12px auto 28px;
+  max-width: 520px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-600);
+  background: var(--card-bg);
+  border: 1px solid var(--blue-100);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  background: var(--blue-600);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 区块通用 ---------- */
+section {
+  padding: 56px 0;
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue-500), #60a5fa);
+}
+
+/* ---------- 技能标签区 ---------- */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.skill-tag {
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue-600);
+  background: var(--card-bg);
+  border: 1px solid var(--blue-100);
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+  transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+/* 由 js 切换的悬停变色状态 */
+.skill-tag.active {
+  background: var(--blue-600);
+  color: #fff;
+  border-color: var(--blue-600);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 卡片通用 ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 个人简历与履历区 ---------- */
+.resume-section {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--blue-50) 100%);
+}
+
+.resume-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.download-btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-600), #60a5fa);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}
+
+.resume-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* 个人信息栏 */
+.resume-info {
+  padding: 24px;
+  align-self: start;
+}
+
+.card-title {
+  margin-bottom: 16px;
+  font-size: 18px;
+  color: var(--blue-600);
+}
+
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-list li {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.info-label {
+  flex-shrink: 0;
+  min-width: 68px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* 履历时间线 */
+.timeline {
+  position: relative;
+  padding: 8px 0;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 28px 36px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 竖线（移动端：居左） */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue-500), var(--blue-100));
+  border-radius: 2px;
+}
+
+/* 圆点节点 */
+.timeline-dot {
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--blue-500);
+  box-shadow: 0 0 0 4px var(--blue-50);
+}
+
+.timeline-card {
+  padding: 18px 20px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.timeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.timeline-date {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.timeline-title {
+  margin-bottom: 6px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- 作品展示网格 ---------- */
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.work-card {
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* 由 js 切换的悬停上浮状态 */
+.work-card.lift {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.work-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.gradient-1 { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+.gradient-2 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+.gradient-3 { background: linear-gradient(135deg, #1d4ed8, #818cf8); }
+
+.work-title {
+  padding: 18px 20px 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.work-desc {
+  padding: 6px 20px 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- 底部数据条 ---------- */
+.stats {
+  background: linear-gradient(135deg, var(--blue-600), #1d4ed8);
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 34px;
+  color: #fff;
+}
+
+.stat span {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  padding: 28px 0;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.footer p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--blue-600);
+}
+
+/* ============================================
+   响应式布局
+   ============================================ */
+
+/* 平板：两列 */
+@media (min-width: 768px) {
+  .stats-inner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .resume-layout {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 桌面：多列 */
+@media (min-width: 1024px) {
+  .hero {
+    padding: 88px 0 72px;
+  }
+
+  .works-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 桌面端时间线：上下交替排版 */
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    width: 50%;
+    padding: 0 48px 40px 0;
+  }
+
+  .timeline-item:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 40px 48px;
+  }
+
+  .timeline-dot {
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card {
+    text-align: right;
+  }
+}
+
+/* ============================================
+   打印样式（点击「下载简历」时使用）
+   ============================================ */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .navbar,
+  .hero,
+  .skills-section,
+  .works-section,
+  .stats,
+  .download-btn,
+  .footer {
+    display: none;
+  }
+
+  .resume-section {
+    background: #fff;
+    padding: 0;
+  }
+
+  .resume-layout {
+    display: block;
+  }
+
+  .resume-info {
+    box-shadow: none;
+    border: none;
+    padding: 0 0 16px;
+  }
+
+  .timeline::before {
+    left: 8px;
+    transform: none;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 20px 36px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card {
+    text-align: left;
+  }
+
+  .timeline-dot,
+  .timeline-item .timeline-dot {
+    left: 2px;
+    transform: none;
+  }
+}

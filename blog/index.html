@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿北的编程笔记</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <h1 class="site-title">阿北的编程笔记</h1>
+        <nav class="categories" aria-label="分类筛选">
+          <button
+            v-for="cat in categories"
+            :key="cat"
+            class="cat-btn"
+            :class="{ active: cat === activeCategory }"
+            @click="activeCategory = cat"
+          >{{ cat }}</button>
+        </nav>
+        <button class="theme-toggle" @click="toggleTheme" :title="isDark ? '切换到浅色模式' : '切换到深色模式'">
+          {{ isDark ? '☀️' : '🌙' }}
+        </button>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="article-list" aria-label="文章列表">
+        <article
+          v-for="post in filteredArticles"
+          :key="post.id"
+          class="card"
+          @click="openPost(post)"
+        >
+          <div class="cover" :class="'grad-' + post.gradient"></div>
+          <div class="card-body">
+            <h2 class="card-title">{{ post.title }}</h2>
+            <p class="card-excerpt">{{ post.summary }}</p>
+            <div class="card-meta">
+              <span class="date">{{ post.date }}</span>
+              <span class="tag">{{ post.category }}</span>
+              <span class="reading">{{ post.readTime }}</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sidebar">
+        <section class="widget">
+          <h3>热门文章 TOP5</h3>
+          <ol class="hot-list">
+            <li v-for="hot in hotPosts" :key="hot.id" @click="openPost(hot)">{{ hot.title }}</li>
+          </ol>
+        </section>
+        <section class="widget">
+          <h3>标签云</h3>
+          <div class="tags-cloud">
+            <span v-for="tag in tags" :key="tag" class="cloud-tag">{{ tag }}</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© 2026 阿北的编程笔记</div>
+    </footer>
+
+    <!-- 文章详情弹窗 -->
+    <transition name="fade">
+      <div v-if="currentPost" class="modal-overlay" @click.self="closePost">
+        <div class="modal">
+          <div class="modal-head">
+            <h2>{{ currentPost.title }}</h2>
+            <button class="modal-close" @click="closePost">×</button>
+          </div>
+          <div class="modal-meta">
+            <span>{{ currentPost.date }}</span>
+            <span class="tag">{{ currentPost.category }}</span>
+            <span>{{ currentPost.readTime }}</span>
+          </div>
+          <div class="modal-body" v-html="renderedContent"></div>
+        </div>
+      </div>
+    </transition>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

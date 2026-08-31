@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="林晓 - 前端开发工程师的个人名片与简历">
+  <title>林晓 · 前端开发工程师</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner container">
+      <a href="#home" class="logo">林晓</a>
+      <nav class="nav-links">
+        <a href="#about" class="nav-link">关于</a>
+        <a href="#resume" class="nav-link">履历</a>
+        <a href="#works" class="nav-link">作品</a>
+        <a href="#contact" class="nav-link">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 英雄区 -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="avatar-wrap">
+        <img
+          src="https://picsum.photos/seed/avatar/200/200"
+          alt="林晓头像"
+          class="avatar"
+          onerror="this.onerror=null;this.src='images/avatar.svg';"
+        >
+      </div>
+      <h1 class="hero-name">林晓</h1>
+      <p class="hero-tagline">6 年前端开发经验，专注现代 Web 技术，喜欢把复杂问题变简单</p>
+      <div class="social-buttons">
+        <a href="https://github.com/linxiao" target="_blank" rel="noopener" class="social-btn">GitHub</a>
+        <a href="mailto:linxiao.dev@gmail.com" class="social-btn">邮箱</a>
+        <a href="#contact" class="social-btn">微信</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能标签区 -->
+  <section class="skills-section" id="about">
+    <div class="container">
+      <h2 class="section-title">技能标签</h2>
+      <div class="skills">
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Vue</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Tailwind CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人简历与履历区 -->
+  <section class="resume-section" id="resume">
+    <div class="container">
+      <div class="resume-header">
+        <h2 class="section-title">个人简历与履历</h2>
+        <button class="download-btn" type="button" id="downloadResume">下载简历</button>
+      </div>
+
+      <div class="resume-layout">
+        <!-- 左侧个人信息栏 -->
+        <aside class="resume-info card">
+          <h3 class="card-title">个人信息</h3>
+          <ul class="info-list">
+            <li><span class="info-label">姓名</span><span>林晓</span></li>
+            <li><span class="info-label">职位</span><span>前端开发工程师</span></li>
+            <li><span class="info-label">邮箱</span><span>linxiao.dev@gmail.com</span></li>
+            <li><span class="info-label">所在地</span><span>上海</span></li>
+            <li><span class="info-label">求职意向</span><span>前端开发 / 技术管理</span></li>
+            <li><span class="info-label">期望薪资</span><span>面议</span></li>
+          </ul>
+        </aside>
+
+        <!-- 右侧履历时间线 -->
+        <div class="resume-main">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card card">
+                <span class="timeline-date">2016-2020</span>
+                <h4 class="timeline-title">上海交通大学 · 计算机科学与技术 · 本科</h4>
+                <p class="timeline-desc">教育背景</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card card">
+                <span class="timeline-date">2020.07-2022.06</span>
+                <h4 class="timeline-title">某互联网公司 · 前端工程师</h4>
+                <p class="timeline-desc">负责电商中台前端，主导搭建团队组件库，页面性能提升 30%</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card card">
+                <span class="timeline-date">2022.07-2024.06</span>
+                <h4 class="timeline-title">某科技公司 · 高级前端工程师</h4>
+                <p class="timeline-desc">负责 AI 产品 Web 端，从 0 搭建数据看板，支撑日活 10w+</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card card">
+                <span class="timeline-date">2024.07-至今</span>
+                <h4 class="timeline-title">某 AI 创业公司 · 前端负责人</h4>
+                <p class="timeline-desc">带领 4 人前端小组，交付 3 个核心产品</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示网格 -->
+  <section class="works-section" id="works">
+    <div class="container">
+      <h2 class="section-title">作品展示</h2>
+      <div class="works-grid">
+        <article class="work-card card" tabindex="0">
+          <div class="work-thumb gradient-1"><span>今日天气小助手</span></div>
+          <h3 class="work-title">今日天气小助手</h3>
+          <p class="work-desc">Vue 天气卡片应用，展示实时天气与穿衣建议</p>
+        </article>
+
+        <article class="work-card card" tabindex="0">
+          <div class="work-thumb gradient-2"><span>个人记账本</span></div>
+          <h3 class="work-title">个人记账本</h3>
+          <p class="work-desc">React 收支统计工具，支持分类与月度报表</p>
+        </article>
+
+        <article class="work-card card" tabindex="0">
+          <div class="work-thumb gradient-3"><span>咖啡品牌官网</span></div>
+          <h3 class="work-title">咖啡品牌官网</h3>
+          <p class="work-desc">企业展示站，含产品线与门店地图</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部数据条 -->
+  <section class="stats">
+    <div class="container stats-inner">
+      <div class="stat">
+        <strong>6 年</strong>
+        <span>经验</span>
+      </div>
+      <div class="stat">
+        <strong>30+</strong>
+        <span>客户项目</span>
+      </div>
+      <div class="stat">
+        <strong>800+</strong>
+        <span>开源 Star</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p>© 2026 林晓 · 邮箱 linxiao.dev@gmail.com</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
